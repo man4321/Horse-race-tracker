@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102622">
+  <meta name="description" content="A simple checklist to score a horse against horse race analysis factors.">
+  <title>Horse Race Scorecard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Horse scorecard home"><span class="brand-mark">T</span><span>HORSE
+          SCORECARD</span></a>
+      <!-- <span class="edition">26 FACTORS</span> -->
+    </header>
+
+    <section class="intro" id="top">
+      <p class="eyebrow">Race checklist</p>
+      <h1>Horse<br><em>scorecard.</em></h1>
+      <p class="intro-copy">Answer Yes or No for each factor. Each Yes adds one point.</p>
+    </section>
+
+    <section class="score-panel" aria-live="polite">
+      <div class="score-heading">
+        <div><span class="eyebrow">CURRENT SCORE</span>
+          <h2 id="score-label">Ready when you are</h2>
+        </div>
+        <div class="score-number"><strong id="score">0</strong><span>/ <span id="total-score-count">26</span></span>
+        </div>
+      </div>
+      <div class="meter" role="progressbar" aria-label="Favorable factors" aria-valuemin="0" aria-valuemax="26"
+        aria-valuenow="0"><span id="meter-fill"></span></div>
+      <div class="score-foot"><span id="progress-text">0 of 26 answered</span><span id="percentage">—</span></div>
+      <p class="score-note" id="score-note">A guide to your checklist</p>
+    </section>
+
+    <div class="checklist-header">
+      <div>
+        <p class="eyebrow">THE CHECKLIST</p>
+        <h2 id="factor-heading">26 factors</h2>
+      </div><button class="reset-button" id="reset" type="button">Start over <span aria-hidden="true">↺</span></button>
+    </div>
+    <div id="categories" class="categories"></div>
+    <section class="add-factor-panel" aria-labelledby="add-factor-title">
+      <div>
+        <p class="eyebrow">CUSTOM FACTOR</p>
+        <h2 id="add-factor-title">Add a factor</h2>
+        <p>Add another item to your checklist.</p>
+      </div>
+      <form id="add-factor-form">
+        <label class="visually-hidden" for="new-factor">Your factor</label>
+        <input id="new-factor" name="factor" type="text" maxlength="80" placeholder="e.g. Weather conditions" required>
+        <button type="submit">Add factor <span aria-hidden="true">＋</span></button>
+      </form>
+    </section>
+
+    <!-- <footer><span class="footer-mark">T</span>
+      <p>This score is a checklist, not a prediction.<br>Horse race results are uncertain.</p>
+    </footer> -->
+  </main>
+  <script src="app.js"></script>
+</body>
+
+</html>
