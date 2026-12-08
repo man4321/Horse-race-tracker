@@ -21,7 +21,14 @@
     <section class="intro" id="top">
       <p class="eyebrow">Race checklist</p>
       <h1>Horse<br><em>scorecard.</em></h1>
-      <p class="intro-copy">Answer Yes or No for each factor. Each Yes adds one point.</p>
+      <p class="intro-copy">Mark each factor Yes, No or N/A. Each Yes adds one point; N/A is excluded from the total.
+      </p>
+    </section>
+
+    <section class="horse-panel" aria-labelledby="horse-title">
+      <label for="horse-name" id="horse-title">Horse name</label>
+      <input id="horse-name" name="horseName" type="text" maxlength="80" placeholder="Enter horse name"
+        autocomplete="off">
     </section>
 
     <section class="score-panel" aria-live="polite">
@@ -58,9 +65,29 @@
       </form>
     </section>
 
-    <!-- <footer><span class="footer-mark">T</span>
-      <p>This score is a checklist, not a prediction.<br>Horse race results are uncertain.</p>
-    </footer> -->
+    <section class="save-panel" aria-labelledby="save-title">
+      <div>
+        <p class="eyebrow">SAVE THIS SCORE</p>
+        <h2 id="save-title">Add your remarks</h2>
+        <p>Save the horse, current score and your notes to the rankings.</p>
+      </div>
+      <label class="visually-hidden" for="horse-remarks">Remarks</label>
+      <textarea id="horse-remarks" maxlength="500" rows="3" placeholder="Add a note about this horse..."></textarea>
+      <button id="save-horse" type="button">Save horse and score</button>
+      <p class="save-status" id="save-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="rankings-panel" aria-labelledby="rankings-title">
+      <div class="rankings-heading">
+        <div>
+          <p class="eyebrow">LEADERBOARD</p>
+          <h2 id="rankings-title">Horse rankings</h2>
+        </div>
+        <span id="saved-horse-count">0 horses saved</span>
+      </div>
+      <ol id="horse-rankings" class="horse-rankings" aria-live="polite"></ol>
+      <p id="empty-rankings" class="empty-rankings">Saved horses will appear here, ordered by score.</p>
+    </section>
   </main>
   <script src="app.js"></script>
 </body>
